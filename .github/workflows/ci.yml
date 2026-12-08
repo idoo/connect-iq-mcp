@@ -31,7 +31,7 @@ jobs:
         include:
           # go.mod's minimum toolchain, so newer-only APIs fail CI.
           - os: ubuntu-latest
-            go: "1.25.x"
+            go: "1.26.x"
             # Don't let go.mod's toolchain line switch this job to 1.26.11.
             toolchain: local
     runs-on: ${{ matrix.os }}

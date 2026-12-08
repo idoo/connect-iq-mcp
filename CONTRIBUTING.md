@@ -4,7 +4,7 @@ Connect IQ MCP is small on purpose. Open a short issue before a big PR. How the 
 
 ## Setup
 
-Go 1.25+, plus golangci-lint v2 for linting.
+Go 1.26+, plus golangci-lint v2 for linting.
 
 ```sh
 make build      # bin/connect-iq-mcp
