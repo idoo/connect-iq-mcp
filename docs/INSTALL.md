@@ -11,7 +11,7 @@ macOS and Linux:
 ```sh
 brew install idoo/tap/connect-iq-mcp
 curl -fsSL https://github.com/idoo/connect-iq-mcp/releases/latest/download/install.sh | sh   # checks sha256 and signatures, installs to ~/.local/bin
-go install github.com/idoo/connect-iq-mcp/cmd/connect-iq-mcp@latest                          # fetches Go 1.26.10 if yours is older
+go install github.com/idoo/connect-iq-mcp/cmd/connect-iq-mcp@latest                          # fetches Go 1.26.11 if yours is older
 ```
 
 `install.sh` always checks the sha256. It also checks the cosign signature if `cosign` is installed, and the build provenance if `gh` is installed and signed in. If neither is there, it installs the binary but doesn't run it, and prints the commands to verify it yourself. `CIQ_MCP_REQUIRE_SIGNATURE=1` makes it refuse instead. `CIQ_MCP_VERSION` and `CIQ_MCP_INSTALL_DIR` pick another release or directory.
