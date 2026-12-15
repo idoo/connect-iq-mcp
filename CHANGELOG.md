@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-16
+
 ### Fixed
 
 - `store_version_publish` and `store_app_create` now accept the 7z `.iq` packages exported by the Connect IQ SDK. ZIP packages still work. [#16](https://github.com/idoo/connect-iq-mcp/issues/16)
@@ -34,6 +36,7 @@ First public release.
 
 - Releases are built from a tag by GitHub Actions and published as immutable releases, with cosign-signed checksums, an SPDX SBOM per archive and build provenance attestations. macOS binaries are signed with a Developer ID and notarized by Apple.
 
-[Unreleased]: https://github.com/idoo/connect-iq-mcp/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/idoo/connect-iq-mcp/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/idoo/connect-iq-mcp/releases/tag/v0.1.3
 [0.1.2]: https://github.com/idoo/connect-iq-mcp/releases/tag/v0.1.2
 [0.1.1]: https://github.com/idoo/connect-iq-mcp/releases/tag/v0.1.1
