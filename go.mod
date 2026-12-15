@@ -2,7 +2,7 @@ module github.com/idoo/connect-iq-mcp
 
 go 1.26.0
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/chromedp/cdproto v0.161.2
