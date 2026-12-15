@@ -98,7 +98,15 @@ func TestSpawnReportsExitWithOutput(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 	defer cancel()
-	err = WaitReady(ctx, &fakeClock{t: time.Unix(0, 0)}, refusedDial, Addr, func() bool { return false }, la.exited, 100*time.Millisecond, time.Hour)
+	// A fake clock can exhaust the polling timeout before the OS schedules the child.
+	exited := make(chan error, 1)
+	select {
+	case exit := <-la.exited:
+		exited <- exit
+	case <-ctx.Done():
+		t.Fatal(ctx.Err())
+	}
+	err = WaitReady(ctx, &fakeClock{t: time.Unix(0, 0)}, refusedDial, Addr, func() bool { return false }, exited, 100*time.Millisecond, time.Hour)
 	if !errors.Is(err, ErrSimulatorExited) || !strings.Contains(err.Error(), "exit status 3") || !strings.Contains(err.Error(), "libwebkit2gtk") {
 		t.Fatalf("err = %v", err)
 	}
