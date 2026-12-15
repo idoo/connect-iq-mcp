@@ -199,14 +199,14 @@ func readFile(env *tool.Env, path string, limit int64, exts ...string) (portal.F
 	return portal.File{Name: filepath.Base(rel), Path: rel, Data: data}, nil
 }
 
-// fileMagic holds the accepted leading bytes per upload extension (.iq is a
-// ZIP container).
+// fileMagic holds the accepted leading bytes per upload extension.
+// Current Connect IQ SDKs export .iq packages as 7z. Keep accepting ZIP too.
 var fileMagic = map[string][]string{
 	".png":  {"\x89PNG\r\n\x1a\n"},
 	".jpg":  {"\xff\xd8\xff"},
 	".jpeg": {"\xff\xd8\xff"},
 	".gif":  {"GIF87a", "GIF89a"},
-	".iq":   {"PK\x03\x04"},
+	".iq":   {"7z\xbc\xaf\x27\x1c", "PK\x03\x04"},
 }
 
 // uploadPath returns path relative to the root (slash-separated) after

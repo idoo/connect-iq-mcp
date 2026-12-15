@@ -234,10 +234,10 @@ func TestResolveByManifestAndTitle(t *testing.T) {
 	}
 }
 
-// writeIQ writes app.iq: the ZIP signature (checked by readFile) + data.
+// writeIQ uses the 7z header from Garmin SDK exports.
 func writeIQ(t *testing.T, k *tooltest.Kit, data string) {
 	t.Helper()
-	if err := k.Files.WriteFile("app.iq", []byte("PK\x03\x04"+data), 0o600); err != nil {
+	if err := k.Files.WriteFile("app.iq", []byte("7z\xbc\xaf\x27\x1c\x00\x02"+data), 0o600); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -326,6 +326,15 @@ func TestVersionPublishRefusesChangedFile(t *testing.T) {
 	if f.called("/version") {
 		t.Fatalf("version posted: %v", f.calls)
 	}
+}
+
+func TestVersionPublishZIP(t *testing.T) {
+	k, _ := setup(t)
+	if err := k.Files.WriteFile("app.iq", []byte("PK\x03\x04IQ"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	args, _ := publishPlan(t, k, `{"app":"Bike Guide","path":"app.iq","version":"1.1.0","other_locales":"keep"}`)
+	tooltest.MustOK(t, tooltest.Call(t, lookup(t, "store_version_publish"), k.Env, args))
 }
 
 func TestVersionPublishOK(t *testing.T) {

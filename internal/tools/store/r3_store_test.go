@@ -84,13 +84,15 @@ func TestUploadRefusesWrongMagic(t *testing.T) {
 	if body := tooltest.MustFail(t, res, "invalid_arguments").Message; !strings.Contains(body, "not a png") {
 		t.Fatalf("png: %s", body)
 	}
-	if err := k.Files.WriteFile("app.iq", []byte("not a zip"), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	res = tooltest.Call(t, lookup(t, "store_version_publish"), k.Env, `{"app":"Bike Guide","path":"app.iq","version":"1.1.0","other_locales":"keep"}`)
-	tooltest.MustFail(t, res, "invalid_arguments")
-	if f.called("/iqFiles/validate") {
-		t.Fatal("a non-ZIP .iq was uploaded")
+	for _, data := range []string{"not an archive", "7z\xbc\xaf\x27", "7z\xbc\xaf\x27\x00IQ"} {
+		if err := k.Files.WriteFile("app.iq", []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		res = tooltest.Call(t, lookup(t, "store_version_publish"), k.Env, `{"app":"Bike Guide","path":"app.iq","version":"1.1.0","other_locales":"keep"}`)
+		tooltest.MustFail(t, res, "invalid_arguments")
+		if f.called("/iqFiles/validate") {
+			t.Fatalf("uploaded .iq with invalid signature: %q", data)
+		}
 	}
 }
 
