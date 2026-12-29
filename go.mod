@@ -5,8 +5,8 @@ go 1.26.0
 toolchain go1.26.12
 
 require (
-	github.com/chromedp/cdproto v0.161.7
-	github.com/chromedp/chromedp v0.24.8
+	github.com/chromedp/cdproto v0.162.7
+	github.com/chromedp/chromedp v0.25.0
 	github.com/google/go-cmp v0.7.0
 	github.com/google/jsonschema-go v0.4.4
 	github.com/modelcontextprotocol/go-sdk v1.9.1
